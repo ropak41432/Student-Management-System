@@ -9,6 +9,30 @@ class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
         fields = ['name', 'email', 'age', 'department']
+        labels = {
+            'name': 'Full name',
+            'email': 'Email address',
+            'age': 'Age',
+            'department': 'Department',
+        }
+        error_messages = {
+            'name': {
+                'required': 'Please enter the student name.',
+                'max_length': 'Name cannot exceed 100 characters.',
+            },
+            'email': {
+                'required': 'Please enter an email address.',
+                'invalid': 'Enter a valid email address (for example, name@gmail.com).',
+            },
+            'age': {
+                'required': 'Please enter the student age.',
+                'invalid': 'Age must be a whole number.',
+            },
+            'department': {
+                'required': 'Please enter the department name.',
+                'max_length': 'Department cannot exceed 100 characters.',
+            },
+        }
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -35,16 +59,11 @@ class StudentForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field_name, field in self.fields.items():
-            described_by = []
-            if field.help_text:
-                described_by.append(f'help_{field_name}')
             if self.is_bound and field_name in self.errors:
                 existing_classes = field.widget.attrs.get('class', '')
                 field.widget.attrs['class'] = f'{existing_classes} is-invalid'.strip()
                 field.widget.attrs['aria-invalid'] = 'true'
-                described_by.append(f'error_{field_name}')
-            if described_by:
-                field.widget.attrs['aria-describedby'] = ' '.join(described_by)
+                field.widget.attrs['aria-describedby'] = f'error_{field_name}'
 
     def clean_age(self):
         """Ensure student age is within a realistic positive range."""

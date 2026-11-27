@@ -18,16 +18,16 @@
             </div>
             <div class="form-shell">
                 <p style="color: var(--text-secondary); margin-bottom: 16px;">
-                    Remove <strong style="color: var(--text-primary); font-weight: 500;">{{ student.name }}</strong> from the Student Management System? This action cannot be undone.
+                    Remove <strong style="color: var(--text-primary); font-weight: 600;">{{ student.name }}</strong> from the Student Management System? This action cannot be undone.
                 </p>
-                <div class="p-3 mb-4" style="background-color: var(--bg-raised); border-radius: 8px; font-size: 14px;">
+                <div class="ledger-modal-summary mb-4">
                     <div class="mb-1"><span style="color: var(--text-muted);">Email:</span> {{ student.email }}</div>
                     <div class="mb-1"><span style="color: var(--text-muted);">Age:</span> <span class="num-col">{{ student.age }}</span></div>
                     <div><span style="color: var(--text-muted);">Department:</span> {{ student.department }}</div>
                 </div>
-                <form method="post" class="d-flex justify-content-end gap-2">
+                <form method="post" class="form-actions pt-0">
                     {% csrf_token %}
-                    <a href="{% url 'student_list' %}" class="btn-unslop btn-quiet" style="padding: 0 16px;">Cancel</a>
+                    <a href="{% url 'student_list' %}" class="btn-unslop btn-quiet">Cancel</a>
                     <button type="submit" class="btn-unslop btn-danger-solid">
                         <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 6h18" />

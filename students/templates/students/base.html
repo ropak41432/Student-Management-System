@@ -20,17 +20,28 @@
                 <span class="brand-dot" aria-hidden="true"></span>
                 <span>Student Management System</span>
             </a>
+            <span class="topbar-subtitle">Student Records</span>
         </div>
     </header>
 
     <main id="main-content" class="app-container" tabindex="-1">
         {% if messages %}
             {% for message in messages %}
-                <div class="notice-bar" role="status" aria-live="polite">
+                <div class="notice-bar {% if 'error' in message.tags %}notice-error{% elif 'success' in message.tags %}notice-success{% endif %}" role="status" aria-live="polite">
                     <div class="notice-content">
-                        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
-                            <path d="M20 6 9 17l-5-5" />
-                        </svg>
+                        <span class="notice-badge" aria-hidden="true">
+                            {% if 'error' in message.tags %}
+                                <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" x2="12" y1="8" y2="12" />
+                                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                                </svg>
+                            {% else %}
+                                <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                            {% endif %}
+                        </span>
                         <span>{{ message }}</span>
                     </div>
                     <button type="button" class="notice-close" aria-label="Dismiss notification" onclick="this.closest('.notice-bar').remove()">
